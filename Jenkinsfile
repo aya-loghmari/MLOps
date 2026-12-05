@@ -62,7 +62,7 @@ pipeline {
                     sh '''
                         echo "$GH_TOKEN" | docker login ghcr.io -u "$GH_USER" --password-stdin
 
-                        IMAGE=ghcr.io/$(echo "$GH_USER" | tr A-Z a-z)/churn-api:jenkins-$BUILD_NUMBER
+                        IMAGE=ghcr.io/aya-loghmari/churn-api:jenkins-$BUILD_NUMBER
                         docker tag churn-api:$BUILD_NUMBER $IMAGE
                         docker push $IMAGE
                     '''
